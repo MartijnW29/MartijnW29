@@ -27,7 +27,7 @@ jobs:
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&theme=github_dark_dimmed&hide_border=true
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=20&theme=github_dark_dimmed&hide_border=true
           path: profile/top-langs.svg
           token: ${{ secrets.METRICS_TOKEN }}
 
@@ -98,13 +98,16 @@ jobs:
               [ -n "$(find "$d" -name package.json -not -path '*/node_modules/*' -print -quit)" ] && echo nodejs >> "$t"
               [ -n "$(find "$d" -iname 'dockerfile' -o -name 'docker-compose*.yml' | head -1)" ] && echo docker >> "$t"
               [ -d "$d/.github/workflows" ] && [ "$name" != "$OWN_REPO" ] && echo actions >> "$t"
+              [ -n "$(find "$d" -name Cargo.toml -print -quit)" ] && echo rust >> "$t"
+              [ -n "$(find "$d" -name tauri.conf.json -print -quit)" ] && echo tauri >> "$t"
+              [ -n "$(find "$d" -name tsconfig.json -not -path '*/node_modules/*' -print -quit)" ] && echo typescript >> "$t"
               [ -n "$(find "$d" -name ProjectVersion.txt -path '*ProjectSettings*' -print -quit)" ] && echo unity >> "$t"
               deps=$(find "$d" \( -name 'requirements*.txt' -o -name pyproject.toml -o -name Pipfile \) -not -path '*/node_modules/*' -exec cat {} + 2>/dev/null)
               pkgs=$(find "$d" -name package.json -not -path '*/node_modules/*' -exec cat {} + 2>/dev/null)
               for kw in django flask torch opencv pandas numpy streamlit selenium scikit-learn discord; do
                 echo "$deps" | grep -qi "$kw" && echo "$kw" >> "$t"
               done
-              for kw in react express electron discord; do
+              for kw in react express electron discord svelte; do
                 echo "$pkgs" | grep -qi "\"$kw" && echo "$kw" >> "$t"
               done
               rm -rf "$d"

@@ -37,6 +37,7 @@ LANGUAGES = {
     "Swift": "#F05138",
     "Dockerfile": "#384d54",
     "Lua": "#000080",
+    "Svelte": "#ff3e00",
 }
 DISPLAY_NAMES = {
     "Bourne Shell": "Shell",
@@ -61,7 +62,7 @@ TOKEI_NAMES = {
     "Jsx": "JSX",
     "Tsx": "TypeScript",
 }
-LIMIT = 8
+LIMIT = None  # show every language
 
 # github_dark_dimmed palette, matching the other cards
 BG, TITLE, TEXT, MUTED = "#22272e", "#539bf5", "#adbac7", "#768390"

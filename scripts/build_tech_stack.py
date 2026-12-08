@@ -10,7 +10,7 @@ import sys
 from collections import Counter
 
 START, END = "<!-- TECH:START -->", "<!-- TECH:END -->"
-MAX_TOOLS = 12
+MAX_TOOLS = 40
 
 TOOL_BADGES = {
     "dotnet": (".NET", "512BD4", "dotnet", "white"),
@@ -33,6 +33,10 @@ TOOL_BADGES = {
     "express": ("Express", "000000", "express", "white"),
     "electron": ("Electron", "47848F", "electron", "white"),
     "unity": ("Unity", "000000", "unity", "white"),
+    "rust": ("Rust", "000000", "rust", "white"),
+    "svelte": ("Svelte", "FF3E00", "svelte", "white"),
+    "tauri": ("Tauri", "24C8D8", "tauri", "black"),
+    "typescript": ("TypeScript", "3178C6", "typescript", "white"),
 }
 ALWAYS_TOOLS = ["git"]
 EXTRA_BADGES = {"git": ("Git", "F05032", "git", "white")}
