@@ -1,10 +1,13 @@
 """Render profile/languages.svg from aggregated cloc output.
 
-Usage: python build_languages_card.py <cloc-merged.json> <output.svg>
+Usage: python build_languages_card.py <cloc-merged.json> <output.svg> [match.svg]
+With match.svg (the top languages card) the card takes over its width and
+height, so the two sit side by side as an even pair.
 The input is a JSON object mapping language name -> lines of code,
 as produced by the workflow's cloc aggregation step.
 """
 import json
+import re
 import sys
 
 # GitHub linguist colors for languages we care about; anything not
@@ -94,15 +97,27 @@ def main() -> None:
     if not total:
         sys.exit("no code lines found")
 
-    bar_w, bar_x = 420, 30
-    col_w, row_h, top = 210, 22, 110
+    width, match_h = 480, 0
+    if len(sys.argv) > 3:
+        head = open(sys.argv[3], encoding="utf-8").read(600)
+        width = int(re.search(r'width="(\d+)"', head).group(1))
+        match_h = int(re.search(r'height="(\d+)"', head).group(1))
+
+    bar_x = 30
+    bar_w = width - 2 * bar_x
+    col_w, top = bar_w // 2, 110
     rows = (len(ranked) + 1) // 2
+    row_h = 22
     height = top + rows * row_h + 18
+    if match_h > height:
+        # spread the rows out to fill the matched height
+        row_h = min(30, (match_h - top - 18) // rows) if rows else row_h
+        height = match_h
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="{height}" '
-        f'viewBox="0 0 480 {height}" role="img" aria-label="Lines of code per language">',
-        f'<rect width="480" height="{height}" rx="4.5" fill="{BG}"/>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="Lines of code per language">',
+        f'<rect width="{width}" height="{height}" rx="4.5" fill="{BG}"/>',
         f'<text x="30" y="37" font-family="Segoe UI,Ubuntu,sans-serif" '
         f'font-size="18" font-weight="600" fill="{TITLE}">Lines of Code per Language</text>',
         f'<text x="30" y="60" font-family="Segoe UI,Ubuntu,sans-serif" '
@@ -123,14 +138,14 @@ def main() -> None:
     # fill column by column, like the top languages card: ranks 1-4 go
     # down the left column, 5-8 down the right one
     for i, (name, lines) in enumerate(ranked):
-        cx = 30 + (i // rows) * col_w
+        cx = bar_x + (i // rows) * col_w
         cy = top + (i % rows) * row_h
         pct = 100 * lines / total
         parts.append(f'<circle cx="{cx + 5}" cy="{cy - 4}" r="5" fill="{colors[name]}"/>')
         parts.append(
             f'<text x="{cx + 18}" y="{cy}" font-family="Segoe UI,Ubuntu,sans-serif" '
             f'font-size="12" fill="{TEXT}">{name.replace("&", "&amp;")} '
-            f'<tspan fill="{MUTED}">{fmt(lines)} lines · {pct:.1f}%</tspan></text>'
+            f'<tspan fill="{MUTED}">{fmt(lines)} · {pct:.1f}%</tspan></text>'
         )
 
     parts.append("</svg>")

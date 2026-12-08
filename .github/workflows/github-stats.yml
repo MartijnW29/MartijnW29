@@ -19,7 +19,7 @@ jobs:
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&count_private=true&include_all_commits=true&show_icons=true&rank_icon=github&theme=github_dark_dimmed&hide_border=true
+          options: username=${{ github.repository_owner }}&count_private=true&include_all_commits=true&show_icons=true&rank_icon=github&card_width=804&theme=github_dark_dimmed&hide_border=true
           path: profile/stats.svg
           token: ${{ secrets.METRICS_TOKEN }}
 
@@ -27,7 +27,7 @@ jobs:
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=20&theme=github_dark_dimmed&hide_border=true
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=20&card_width=400&theme=github_dark_dimmed&hide_border=true
           path: profile/top-langs.svg
           token: ${{ secrets.METRICS_TOKEN }}
 
@@ -132,7 +132,9 @@ jobs:
 
       - name: Build languages card and tech stack
         run: |
-          python3 scripts/build_languages_card.py /tmp/merged.json profile/languages.svg
+          # fetch the fresh top languages card from the cards job, to match its size
+          git pull -q origin main
+          python3 scripts/build_languages_card.py /tmp/merged.json profile/languages.svg profile/top-langs.svg
           python3 scripts/build_tech_stack.py /tmp/merged.json /tmp/tools.txt README.md
 
       - name: Commit languages card and tech stack

@@ -58,12 +58,12 @@ I enjoy building systems that are not just functional, but technically interesti
 <a href="https://github.com/MartijnW29">
   <img src="./profile/stats.svg" alt="GitHub stats" />
 </a>
+
+<br>
+
 <a href="https://github.com/MartijnW29">
   <img src="./profile/top-langs.svg" alt="Top languages" />
 </a>
-
-<br><br>
-
 <a href="https://github.com/MartijnW29">
   <img src="./profile/languages.svg" alt="Lines of code per language across all repositories" />
 </a>
