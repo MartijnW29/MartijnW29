@@ -19,7 +19,7 @@ jobs:
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&count_private=true&include_all_commits=true&show_icons=true&rank_icon=github&card_width=440&show=prs_merged,reviews,discussions_started&theme=github_dark_dimmed&hide_border=true&disable_animations=true
+          options: username=${{ github.repository_owner }}&count_private=true&include_all_commits=true&show_icons=true&rank_icon=github&card_width=440&show=prs_merged,reviews&theme=github_dark_dimmed&hide_border=true&disable_animations=true
           path: profile/stats.svg
           token: ${{ secrets.METRICS_TOKEN }}
 
