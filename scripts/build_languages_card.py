@@ -1,13 +1,11 @@
 """Render profile/languages.svg from aggregated cloc output.
 
-Usage: python build_languages_card.py <cloc-merged.json> <output.svg> [match.svg]
-With match.svg (the top languages card) the card takes over its width and
-height, so the two sit side by side as an even pair.
+Usage: python build_languages_card.py <cloc-merged.json> <output.svg> [width]
+A wider card gets more columns (one per ~185 px).
 The input is a JSON object mapping language name -> lines of code,
 as produced by the workflow's cloc aggregation step.
 """
 import json
-import re
 import sys
 
 # GitHub linguist colors for languages we care about; anything not
@@ -97,22 +95,14 @@ def main() -> None:
     if not total:
         sys.exit("no code lines found")
 
-    width, match_h = 480, 0
-    if len(sys.argv) > 3:
-        head = open(sys.argv[3], encoding="utf-8").read(600)
-        width = int(re.search(r'width="(\d+)"', head).group(1))
-        match_h = int(re.search(r'height="(\d+)"', head).group(1))
+    width = int(sys.argv[3]) if len(sys.argv) > 3 else 480
 
     bar_x = 30
     bar_w = width - 2 * bar_x
-    col_w, top = bar_w // 2, 110
-    rows = (len(ranked) + 1) // 2
-    row_h = 22
-    height = top + rows * row_h + 18
-    if match_h > height:
-        # spread the rows out to fill the matched height
-        row_h = min(30, (match_h - top - 18) // rows) if rows else row_h
-        height = match_h
+    cols = max(2, bar_w // 185)
+    col_w, top, row_h = bar_w // cols, 110, 22
+    rows = -(-len(ranked) // cols)
+    height = top + rows * row_h + 12
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
@@ -135,8 +125,7 @@ def main() -> None:
         )
         x += w
 
-    # fill column by column, like the top languages card: ranks 1-4 go
-    # down the left column, 5-8 down the right one
+    # fill column by column, like the top languages card
     for i, (name, lines) in enumerate(ranked):
         cx = bar_x + (i // rows) * col_w
         cy = top + (i % rows) * row_h

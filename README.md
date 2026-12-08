@@ -56,16 +56,7 @@ I enjoy building systems that are not just functional, but technically interesti
 <div align="center">
 
 <a href="https://github.com/MartijnW29">
-  <img src="./profile/stats.svg" alt="GitHub stats" />
-</a>
-
-<br>
-
-<a href="https://github.com/MartijnW29">
-  <img src="./profile/top-langs.svg" alt="Top languages" />
-</a>
-<a href="https://github.com/MartijnW29">
-  <img src="./profile/languages.svg" alt="Lines of code per language across all repositories" />
+  <img src="./profile/dashboard.svg" alt="GitHub stats, most used languages and lines of code per language" />
 </a>
 
 </div>

@@ -19,7 +19,7 @@ jobs:
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&count_private=true&include_all_commits=true&show_icons=true&rank_icon=github&card_width=804&theme=github_dark_dimmed&hide_border=true
+          options: username=${{ github.repository_owner }}&count_private=true&include_all_commits=true&show_icons=true&rank_icon=github&card_width=440&show=prs_merged,reviews,discussions_started&theme=github_dark_dimmed&hide_border=true&disable_animations=true
           path: profile/stats.svg
           token: ${{ secrets.METRICS_TOKEN }}
 
@@ -27,7 +27,7 @@ jobs:
         uses: readme-tools/github-readme-stats-action@v1
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=20&card_width=400&theme=github_dark_dimmed&hide_border=true
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=20&card_width=400&theme=github_dark_dimmed&hide_border=true&disable_animations=true
           path: profile/top-langs.svg
           token: ${{ secrets.METRICS_TOKEN }}
 
@@ -132,21 +132,24 @@ jobs:
 
       - name: Build languages card and tech stack
         run: |
-          # fetch the fresh top languages card from the cards job, to match its size
+          # fetch the fresh cards from the cards job, then combine all three
           git pull -q origin main
-          python3 scripts/build_languages_card.py /tmp/merged.json profile/languages.svg profile/top-langs.svg
+          python3 scripts/build_languages_card.py /tmp/merged.json profile/languages.svg 850
+          python3 scripts/build_dashboard.py profile/stats.svg profile/top-langs.svg             profile/languages.svg profile/dashboard.svg
           python3 scripts/build_tech_stack.py /tmp/merged.json /tmp/tools.txt README.md
 
       - name: Commit languages card and tech stack
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/languages.svg README.md
+          git add profile/languages.svg profile/dashboard.svg README.md
           git commit -m "Update languages card and tech stack" || exit 0
           git pull --rebase
           git push
 
       - name: Generate isometric contribution calendar
+        # its Docker build fails now and then; never let that block the snake
+        continue-on-error: true
         uses: lowlighter/metrics@v3.34
         with:
           token: ${{ secrets.METRICS_TOKEN }}
