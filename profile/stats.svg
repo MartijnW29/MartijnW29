@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">MartijnW's GitHub Stats, Rank: B</title>
-        <desc id="descId">Total Stars Earned: 3, Total Commits  : 1170, Total PRs: 97, Total PRs Merged: 86, Total PRs Reviewed: 3, Total Issues: 6, Contributed to (last year): 35</desc>
+        <desc id="descId">Total Stars Earned: 3, Total Commits  : 1182, Total PRs: 97, Total PRs Merged: 86, Total PRs Reviewed: 3, Total Issues: 6, Contributed to (last year): 35</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 153.12630017526965;
+        stroke-dashoffset: 152.9720998487122;
       }
     }
   
