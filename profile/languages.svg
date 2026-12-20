@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="850" height="210" viewBox="0 0 850 210" role="img" aria-label="Lines of code per language">
 <rect width="850" height="210" rx="4.5" fill="#22272e"/>
 <text x="30" y="37" font-family="Segoe UI,Ubuntu,sans-serif" font-size="18" font-weight="600" fill="#539bf5">Lines of Code per Language</text>
-<text x="30" y="60" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#768390">120.7k lines across all repositories (private included)</text>
+<text x="30" y="60" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#768390">121.2k lines across all repositories (private included)</text>
 <mask id="bar"><rect x="30" y="74" width="790" height="10" rx="5" fill="#fff"/></mask>
-<rect mask="url(#bar)" x="30.0" y="74" width="427.5" height="10" fill="#f1e05a"/>
-<rect mask="url(#bar)" x="456.5" y="74" width="171.9" height="10" fill="#3572A5"/>
-<rect mask="url(#bar)" x="627.4" y="74" width="64.0" height="10" fill="#7355dd"/>
-<rect mask="url(#bar)" x="690.4" y="74" width="51.9" height="10" fill="#663399"/>
-<rect mask="url(#bar)" x="741.3" y="74" width="26.0" height="10" fill="#e34c26"/>
-<rect mask="url(#bar)" x="766.3" y="74" width="17.8" height="10" fill="#dea584"/>
-<rect mask="url(#bar)" x="783.1" y="74" width="14.9" height="10" fill="#3178c6"/>
-<rect mask="url(#bar)" x="797.1" y="74" width="7.4" height="10" fill="#512be4"/>
-<rect mask="url(#bar)" x="803.5" y="74" width="6.7" height="10" fill="#f34b7d"/>
-<rect mask="url(#bar)" x="809.2" y="74" width="6.5" height="10" fill="#ff3e00"/>
+<rect mask="url(#bar)" x="30.0" y="74" width="425.5" height="10" fill="#f1e05a"/>
+<rect mask="url(#bar)" x="454.5" y="74" width="174.8" height="10" fill="#3572A5"/>
+<rect mask="url(#bar)" x="628.3" y="74" width="63.7" height="10" fill="#7355dd"/>
+<rect mask="url(#bar)" x="691.0" y="74" width="51.6" height="10" fill="#663399"/>
+<rect mask="url(#bar)" x="741.7" y="74" width="25.9" height="10" fill="#e34c26"/>
+<rect mask="url(#bar)" x="766.6" y="74" width="17.7" height="10" fill="#dea584"/>
+<rect mask="url(#bar)" x="783.3" y="74" width="14.9" height="10" fill="#3178c6"/>
+<rect mask="url(#bar)" x="797.2" y="74" width="7.4" height="10" fill="#512be4"/>
+<rect mask="url(#bar)" x="803.6" y="74" width="6.7" height="10" fill="#f34b7d"/>
+<rect mask="url(#bar)" x="809.3" y="74" width="6.5" height="10" fill="#ff3e00"/>
 <rect mask="url(#bar)" x="814.7" y="74" width="5.3" height="10" fill="#012456"/>
 <rect mask="url(#bar)" x="819.0" y="74" width="1.6" height="10" fill="#355570"/>
 <rect mask="url(#bar)" x="819.6" y="74" width="1.2" height="10" fill="#e38c00"/>
 <rect mask="url(#bar)" x="819.8" y="74" width="1.2" height="10" fill="#384d54"/>
 <circle cx="35" cy="106" r="5" fill="#f1e05a"/>
-<text x="48" y="110" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">JavaScript <tspan fill="#768390">65.1k · 54.0%</tspan></text>
+<text x="48" y="110" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">JavaScript <tspan fill="#768390">65.1k · 53.7%</tspan></text>
 <circle cx="35" cy="128" r="5" fill="#3572A5"/>
-<text x="48" y="132" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">Python <tspan fill="#768390">26.1k · 21.6%</tspan></text>
+<text x="48" y="132" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">Python <tspan fill="#768390">26.7k · 22.0%</tspan></text>
 <circle cx="35" cy="150" r="5" fill="#7355dd"/>
-<text x="48" y="154" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">C# <tspan fill="#768390">9.6k · 8.0%</tspan></text>
+<text x="48" y="154" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">C# <tspan fill="#768390">9.6k · 7.9%</tspan></text>
 <circle cx="35" cy="172" r="5" fill="#663399"/>
 <text x="48" y="176" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">CSS <tspan fill="#768390">7.8k · 6.4%</tspan></text>
 <circle cx="232" cy="106" r="5" fill="#e34c26"/>
