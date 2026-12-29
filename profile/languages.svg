@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="850" height="210" viewBox="0 0 850 210" role="img" aria-label="Lines of code per language">
 <rect width="850" height="210" rx="4.5" fill="#22272e"/>
 <text x="30" y="37" font-family="Segoe UI,Ubuntu,sans-serif" font-size="18" font-weight="600" fill="#539bf5">Lines of Code per Language</text>
-<text x="30" y="60" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#768390">171.5k lines across all repositories (private included)</text>
+<text x="30" y="60" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#768390">171.9k lines across all repositories (private included)</text>
 <mask id="bar"><rect x="30" y="74" width="790" height="10" rx="5" fill="#fff"/></mask>
-<rect mask="url(#bar)" x="30.0" y="74" width="309.1" height="10" fill="#f1e05a"/>
-<rect mask="url(#bar)" x="338.1" y="74" width="307.6" height="10" fill="#3572A5"/>
-<rect mask="url(#bar)" x="644.7" y="74" width="45.3" height="10" fill="#7355dd"/>
-<rect mask="url(#bar)" x="689.0" y="74" width="40.2" height="10" fill="#663399"/>
-<rect mask="url(#bar)" x="728.2" y="74" width="37.7" height="10" fill="#dea584"/>
-<rect mask="url(#bar)" x="764.9" y="74" width="28.3" height="10" fill="#e34c26"/>
+<rect mask="url(#bar)" x="30.0" y="74" width="309.7" height="10" fill="#f1e05a"/>
+<rect mask="url(#bar)" x="338.7" y="74" width="307.0" height="10" fill="#3572A5"/>
+<rect mask="url(#bar)" x="644.7" y="74" width="45.2" height="10" fill="#7355dd"/>
+<rect mask="url(#bar)" x="688.9" y="74" width="40.1" height="10" fill="#663399"/>
+<rect mask="url(#bar)" x="728.1" y="74" width="37.6" height="10" fill="#dea584"/>
+<rect mask="url(#bar)" x="764.7" y="74" width="28.6" height="10" fill="#e34c26"/>
 <rect mask="url(#bar)" x="792.3" y="74" width="10.8" height="10" fill="#3178c6"/>
 <rect mask="url(#bar)" x="802.1" y="74" width="5.5" height="10" fill="#512be4"/>
-<rect mask="url(#bar)" x="806.6" y="74" width="5.4" height="10" fill="#012456"/>
-<rect mask="url(#bar)" x="810.9" y="74" width="5.0" height="10" fill="#f34b7d"/>
+<rect mask="url(#bar)" x="806.6" y="74" width="5.3" height="10" fill="#012456"/>
+<rect mask="url(#bar)" x="811.0" y="74" width="5.0" height="10" fill="#f34b7d"/>
 <rect mask="url(#bar)" x="815.0" y="74" width="4.9" height="10" fill="#ff3e00"/>
-<rect mask="url(#bar)" x="818.8" y="74" width="1.5" height="10" fill="#384d54"/>
+<rect mask="url(#bar)" x="818.9" y="74" width="1.5" height="10" fill="#384d54"/>
 <rect mask="url(#bar)" x="819.4" y="74" width="1.5" height="10" fill="#355570"/>
 <rect mask="url(#bar)" x="819.8" y="74" width="1.2" height="10" fill="#e38c00"/>
 <circle cx="35" cy="106" r="5" fill="#f1e05a"/>
-<text x="48" y="110" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">JavaScript <tspan fill="#768390">66.9k · 39.0%</tspan></text>
+<text x="48" y="110" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">JavaScript <tspan fill="#768390">67.2k · 39.1%</tspan></text>
 <circle cx="35" cy="128" r="5" fill="#3572A5"/>
-<text x="48" y="132" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">Python <tspan fill="#768390">66.6k · 38.8%</tspan></text>
+<text x="48" y="132" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">Python <tspan fill="#768390">66.6k · 38.7%</tspan></text>
 <circle cx="35" cy="150" r="5" fill="#7355dd"/>
 <text x="48" y="154" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">C# <tspan fill="#768390">9.6k · 5.6%</tspan></text>
 <circle cx="35" cy="172" r="5" fill="#663399"/>
@@ -28,7 +28,7 @@
 <circle cx="232" cy="106" r="5" fill="#dea584"/>
 <text x="245" y="110" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">Rust <tspan fill="#768390">8.0k · 4.6%</tspan></text>
 <circle cx="232" cy="128" r="5" fill="#e34c26"/>
-<text x="245" y="132" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">HTML <tspan fill="#768390">5.9k · 3.5%</tspan></text>
+<text x="245" y="132" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">HTML <tspan fill="#768390">6.0k · 3.5%</tspan></text>
 <circle cx="232" cy="150" r="5" fill="#3178c6"/>
 <text x="245" y="154" font-family="Segoe UI,Ubuntu,sans-serif" font-size="12" fill="#adbac7">TypeScript <tspan fill="#768390">2.1k · 1.2%</tspan></text>
 <circle cx="232" cy="172" r="5" fill="#512be4"/>
